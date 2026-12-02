@@ -136,7 +136,7 @@ importers:
     devDependencies:
       '@adonisjs/hash':
         specifier: 9.1.1
-        version: 9.1.1(argon2@0.45.1)
+        version: 9.1.1(argon2@0.45.2)
       '@apollo/utils.keyvaluecache':
         specifier: 4.0.0
         version: 4.0.0
@@ -252,8 +252,8 @@ importers:
         specifier: 2.6.0
         version: 2.6.0(@vue/compiler-dom@3.5.46)(@vue/server-renderer@3.5.46)(vue@3.5.46(typescript@5.9.3))
       argon2:
-        specifier: 0.45.1
-        version: 0.45.1
+        specifier: 0.45.2
+        version: 0.45.2
       chalk:
         specifier: 5.6.2
         version: 5.6.2
@@ -283,7 +283,7 @@ importers:
         version: 4.4.6(@azure/identity@4.14.1)(@babel/plugin-syntax-jsx@7.29.7(@babel/core@7.29.16))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.16))(@electric-sql/pglite@0.3.15)(@oxc-project/types@0.131.0)(@types/node@24.13.3)(@vue/compiler-sfc@3.5.46)(acorn@8.19.0)(bare-buffer@3.7.4)(better-sqlite3@12.11.1)(cac@6.7.14)(commander@14.0.3)(confbox@0.3.2)(db0@0.3.4(@electric-sql/pglite@0.3.15)(better-sqlite3@12.11.1)(mysql2@3.15.3))(dotenv@17.4.2)(esbuild@0.28.2)(eslint@10.16.0(jiti@2.7.0))(giget@3.3.1)(ioredis@5.11.1)(lightningcss@1.33.0)(magicast@0.5.5)(mysql2@3.15.3)(optionator@0.9.4)(oxlint@1.94.0(oxlint-tsgolint@7.0.2008))(pinia@3.0.4(typescript@5.9.3)(vue@3.5.46(typescript@5.9.3)))(rollup-plugin-visualizer@7.3.0(rollup@4.69.1))(rollup@4.69.1)(srvx@0.11.22)(terser@5.51.4)(typescript@5.9.3)(vite@7.3.1(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.3.14(typescript@5.9.3))(webpack@5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34))(yaml@2.9.1)
       nuxt-auth-utils:
         specifier: 0.5.29
-        version: 0.5.29(argon2@0.45.1)(magicast@0.5.5)
+        version: 0.5.29(argon2@0.45.2)(magicast@0.5.5)
       nuxt-graphql-server:
         specifier: 3.1.6
         version: 3.1.6(graphql@16.13.2)(magicast@0.5.5)
@@ -4674,10 +4674,9 @@ packages:
   arg@4.1.3:
     resolution: {integrity: sha512-58S9QDqG0Xx27YwPSt9fJxivjYl432YCwfDMfZ+71RAqUrZef7LrKQZ3LHLOwCS4FLNBplP533Zx895SeOCHvA==}
 
-  argon2@0.45.1:
-    resolution: {integrity: sha512-skm+/WCjkGqCQxF7FG1LuZXM5yvbFjgbfiCGsud2oLgaDhh6b6dbH0b1EkghbM+xx4Bj8Ape+KKgixoIlWZicQ==}
+  argon2@0.45.2:
+    resolution: {integrity: sha512-41gOiSQBpQf+7H7HyLZbUqRZxrNk5ps39TsJKILjWuOyAOialUkztuIVL/Y/l+n5iSA2C4/jFg3FUYso/cX7TA==}
     engines: {node: '>=16.17.0'}
-    deprecated: This version has a bug in hash encoding and generates invalid hashes, please update to v0.45.2 or later
 
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
@@ -10806,12 +10805,12 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@adonisjs/hash@9.1.1(argon2@0.45.1)':
+  '@adonisjs/hash@9.1.1(argon2@0.45.2)':
     dependencies:
       '@phc/format': 1.0.0
       '@poppinss/utils': 6.10.1
     optionalDependencies:
-      argon2: 0.45.1
+      argon2: 0.45.2
 
   '@alloc/quick-lru@5.3.0': {}
 
@@ -16391,7 +16390,7 @@ snapshots:
 
   arg@4.1.3: {}
 
-  argon2@0.45.1:
+  argon2@0.45.2:
     dependencies:
       '@phc/format': 1.0.0
       cross-env: 10.1.0
@@ -19905,9 +19904,9 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  nuxt-auth-utils@0.5.29(argon2@0.45.1)(magicast@0.5.5):
+  nuxt-auth-utils@0.5.29(argon2@0.45.2)(magicast@0.5.5):
     dependencies:
-      '@adonisjs/hash': 9.1.1(argon2@0.45.1)
+      '@adonisjs/hash': 9.1.1(argon2@0.45.2)
       '@nuxt/kit': 4.4.6(magicast@0.5.5)
       defu: 6.1.7
       h3: 1.15.11
