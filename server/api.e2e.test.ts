@@ -90,3 +90,75 @@ describe('preflight', () => {
     )
   })
 })
+
+describe('resource limits', () => {
+  it('includes rate-limit headers on responses', async () => {
+    const response = await fetch('/api', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        query: '{ __typename }',
+      }),
+    })
+
+    expect(response.status).toBe(200)
+    expect(response.headers.get('x-ratelimit-limit')).toBeTruthy()
+    expect(response.headers.get('x-ratelimit-remaining')).toBeTruthy()
+    expect(response.headers.get('x-ratelimit-reset')).toBeTruthy()
+  })
+
+  it('rejects queries exceeding maximum depth', async () => {
+    const { errors, rawResponse } = await api().query({
+      query: gqlNotVerified`
+        query TooDeepE2E {
+          me {
+            groups {
+              children {
+                children {
+                  children {
+                    children {
+                      children {
+                        children {
+                          children {
+                            children {
+                              children {
+                                id
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      `,
+    })
+
+    expect(rawResponse.status).toBe(400)
+    expect(errors?.[0]?.extensions?.code).toBe('GRAPHQL_VALIDATION_FAILED')
+    expect(errors?.[0]?.message).toContain('exceeds maximum allowed depth')
+  })
+
+  it('rejects requests exceeding the maximum body size', async () => {
+    const oversizedQuery = `{ __typename # ${'a'.repeat(110 * 1024)} }`
+    const response = await fetch('/api', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ query: oversizedQuery }),
+    })
+
+    expect(response.status).toBe(413)
+    const json = (await response.json()) as {
+      errors?: { extensions?: { code?: string } }[]
+    }
+    expect(json.errors?.[0]?.extensions?.code).toBe('PAYLOAD_TOO_LARGE')
+  })
+})
