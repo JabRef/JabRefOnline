@@ -1,4 +1,5 @@
 import type { PrismaClient } from '../database'
+import { MAX_CITATION_INFO_LIMIT } from '../utils/pagination'
 import { inject, injectable } from '../tsyringe'
 
 @injectable()
@@ -47,6 +48,7 @@ export class JournalService {
       where: {
         journalId: id,
       },
+      take: MAX_CITATION_INFO_LIMIT,
     })
   }
 }

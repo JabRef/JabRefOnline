@@ -55,6 +55,24 @@ function getEnvironment(): Environment {
   )
 }
 
+export interface GraphqlLimitsConfig {
+  maxQueryDepth: number
+  maxQueryComplexity: number
+  defaultPageSize: number
+  maxPageSize: number
+  maxGroupsLimit: number
+  maxCitationInfoLimit: number
+  maxBodyBytes: number
+  executionTimeoutMs: number
+  rateLimit: {
+    enabled: boolean
+    windowMs: number
+    maxRequestsAnonymous: number
+    maxRequestsAuthenticated: number
+    trustProxy: boolean
+  }
+}
+
 export interface Config {
   redis: {
     port: string
@@ -67,6 +85,7 @@ export interface Config {
     password: string
   }
   githubRepoToken?: string
+  graphql: GraphqlLimitsConfig
   public: {
     environment: Environment
   }
@@ -85,6 +104,23 @@ export function constructConfig() {
       password: 'session_password', // It's too short by design, so that it's not used in production
     },
     githubRepoToken: undefined,
+    graphql: {
+      maxQueryDepth: 10,
+      maxQueryComplexity: 5000,
+      defaultPageSize: 50,
+      maxPageSize: 100,
+      maxGroupsLimit: 200,
+      maxCitationInfoLimit: 200,
+      maxBodyBytes: 100 * 1024, // 100 KB
+      executionTimeoutMs: 15_000, // 15 seconds
+      rateLimit: {
+        enabled: true,
+        windowMs: 60_000, // 1 minute
+        maxRequestsAnonymous: 60,
+        maxRequestsAuthenticated: 300,
+        trustProxy: false,
+      },
+    },
     public: {
       environment: getEnvironment(),
     },

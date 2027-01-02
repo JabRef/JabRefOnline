@@ -1,4 +1,5 @@
 import type { Group, Prisma, PrismaClient, User } from '../database'
+import { MAX_GROUPS_LIMIT } from '../utils/pagination'
 import { inject, injectable } from './../tsyringe'
 
 @injectable()
@@ -23,6 +24,7 @@ export class GroupService {
           },
         },
       },
+      take: MAX_GROUPS_LIMIT,
     })
   }
 
@@ -34,6 +36,7 @@ export class GroupService {
           id: groupId,
         },
       },
+      take: MAX_GROUPS_LIMIT,
     })
   }
 

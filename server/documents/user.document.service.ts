@@ -18,6 +18,7 @@ import {
   type UserDocumentOtherField,
 } from '../database'
 import { unsecureHash } from '../utils/crypto'
+import { normalizePageSize } from '../utils/pagination'
 import { inject, injectable } from './../tsyringe'
 
 export type UserDocument = PlainUserDocument & {
@@ -95,6 +96,7 @@ export class UserDocumentService {
     includeOtherFields = false,
   ): Promise<UserDocumentsAndPageInfo> {
     const userId = typeof user === 'string' ? user : user.id
+    const effectiveFirst = normalizePageSize(first)
     const cursor = after ? { id: after } : null
     const documents = await this.prisma.userDocument.findMany({
       where: {
@@ -112,9 +114,7 @@ export class UserDocumentService {
         }),
       },
 
-      ...(first && {
-        take: first + 1,
-      }),
+      take: effectiveFirst + 1,
       ...(cursor && {
         cursor,
         skip: 1,
@@ -122,13 +122,14 @@ export class UserDocumentService {
       include: createInclude(includeOtherFields),
     })
 
-    const hasNextPage = !!(first && documents.length > first)
+    const hasNextPage = documents.length > effectiveFirst
+    const boundedDocuments = documents.slice(0, effectiveFirst)
 
     if (filterBy?.query) {
       // Filtering documents by hand until Prisma.findMany supports full text search
       // TODO: https://github.com/prisma/prisma/issues/1684
       const query = new RegExp(filterBy.query, 'i')
-      const searchResult = documents.filter((document) => {
+      const searchResult = boundedDocuments.filter((document) => {
         return (
           query.test(document.title ?? '') ||
           document.contributors.some((contributor) =>
@@ -143,9 +144,8 @@ export class UserDocumentService {
         hasNextPage,
       }
     } else {
-      const userDocuments = first ? documents.slice(0, first) : documents
       return {
-        documents: userDocuments,
+        documents: boundedDocuments,
         hasNextPage,
       }
     }
@@ -158,6 +158,7 @@ export class UserDocumentService {
     includeOtherFields = false,
   ): Promise<UserDocumentsAndPageInfo> {
     const userId = typeof user === 'string' ? user : user.id
+    const effectiveFirst = normalizePageSize(first)
     const documents = await this.prisma.userDocument.findMany({
       where: {
         users: {
@@ -167,17 +168,15 @@ export class UserDocumentService {
         },
       },
       orderBy: [{ lastModified: 'asc' }, { id: 'asc' }],
-      ...(first && {
-        take: first + 1,
-      }),
+      take: effectiveFirst + 1,
       ...(after && { cursor: { checkpoint: after } }),
       skip: 1,
       include: createInclude(includeOtherFields),
     })
 
     return {
-      documents: first ? documents.slice(0, first) : documents,
-      hasNextPage: !!(first && documents.length > first),
+      documents: documents.slice(0, effectiveFirst),
+      hasNextPage: documents.length > effectiveFirst,
     }
   }
 
